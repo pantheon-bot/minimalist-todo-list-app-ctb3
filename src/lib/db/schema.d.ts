@@ -3,6 +3,7 @@ import { Generated, Insertable, Selectable, Updateable } from 'kysely';
 export interface TodosTable {
   id: Generated<number>;
   title: string;
+  username: string;
   completed: boolean;
   created_at: Generated<Date>;
   updated_at: Generated<Date>;

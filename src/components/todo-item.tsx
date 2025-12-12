@@ -40,15 +40,20 @@ export function TodoItem({ todo }: TodoItemProps) {
         disabled={isPending}
         className="h-5 w-5"
       />
-      <span
-        className={`flex-1 text-sm ${
-          todo.completed
-            ? 'text-zinc-400 line-through dark:text-zinc-600'
-            : 'text-zinc-900 dark:text-zinc-100'
-        }`}
-      >
-        {todo.title}
-      </span>
+      <div className="flex-1">
+        <div
+          className={`text-sm ${
+            todo.completed
+              ? 'text-zinc-400 line-through dark:text-zinc-600'
+              : 'text-zinc-900 dark:text-zinc-100'
+          }`}
+        >
+          {todo.title}
+        </div>
+        <div className="text-xs text-zinc-500 dark:text-zinc-500 mt-0.5">
+          by {todo.username}
+        </div>
+      </div>
       <Button
         variant="ghost"
         size="icon"

@@ -11,13 +11,18 @@ export async function getTodos() {
     .execute();
 }
 
-export async function createTodo(title: string) {
+export async function createTodo(title: string, username: string) {
   if (!title.trim()) {
     throw new Error('Title is required');
   }
 
+  if (!username.trim()) {
+    throw new Error('Username is required');
+  }
+
   const newTodo: NewTodo = {
     title: title.trim(),
+    username: username.trim(),
     completed: false,
   };
 
