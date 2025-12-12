@@ -20,6 +20,49 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Todo List App
+
+This project includes a minimalist todo-list application with the following features:
+- ✅ Create new todos
+- ✅ Mark todos as complete/incomplete
+- ✅ Delete todos
+- ✅ Persistent storage in TiDB Cloud database
+- ✅ Clean, minimalist UI with shadcn/ui components
+
+### Running the App
+
+1. **Set up environment variables**: Create a `.env.local` file with your TiDB Cloud connection string:
+   ```bash
+   DATABASE_URL=mysql://[user]:[password]@[host]/[database]
+   ```
+
+2. **Run database migration**: The todos table needs to be created before first use. Run the migration:
+   ```bash
+   curl -X POST http://localhost:3000/api/migrate
+   ```
+   Or use the migration script:
+   ```bash
+   npx tsx scripts/migrate.ts
+   ```
+
+3. **Start the dev server**:
+   ```bash
+   npm run dev
+   ```
+
+4. Open [http://localhost:3000](http://localhost:3000) to use the todo app.
+
+### Database Schema
+
+The app uses a single `todos` table with the following structure:
+- `id` (bigint, primary key, auto-increment)
+- `title` (varchar(255), required)
+- `completed` (boolean, default: false)
+- `created_at` (timestamp, auto-generated)
+- `updated_at` (timestamp, auto-updated)
+
+See `migrations/001_create_todos_table.sql` for the full schema definition.
+
 ## Database Configuration
 
 This template uses TiDB Cloud Serverless with the following stack:
